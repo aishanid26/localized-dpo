@@ -1,0 +1,27 @@
+common:
+  max_new_tokens: 512
+  eval_decoding: greedy
+  bootstrap_resamples: 10000
+  seed: 42
+
+sweeps:
+  lambda_sweep:
+    description: "Localized DPO suffix weight sweep (lambda=1.0 equals Standard DPO)"
+    model_sizes: ["0.5B", "1.5B"]
+    pairing: "nearest"
+    pairs_per_problem: "all"
+    lambda_values: [0.0, 0.25, 0.5, 0.75, 1.0]
+
+  pairs_per_problem_sweep:
+    description: "Data efficiency sweep: pairs per MBPP problem"
+    model_sizes: ["0.5B", "1.5B"]
+    pairing: "nearest"
+    lambda_value: 0.5
+    pairs_per_problem_values: [1, 2, 4, 8, "all"]
+
+  pairing_ablation:
+    description: "Nearest edit-distance vs random pairing"
+    model_sizes: ["0.5B", "1.5B"]
+    pairing_methods: ["nearest", "random"]
+    pairs_per_problem: "all"
+    lambda_values: [0.5, 1.0]
