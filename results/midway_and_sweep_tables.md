@@ -6,17 +6,17 @@ MBPP and MBPP+ exclude any problem in HF MBPP `train` (374) or `validation` (90)
 ## Table 1: Untuned Model Baseline & Replication
 | Model | Source | HumanEval | HumanEval+ | MBPP | MBPP+ |
 |---|---|---:|---:|---:|---:|
-| Qwen2.5-Coder-0.5B-Instruct | Qwen2.5-Coder Paper | — | — | — | — |
-| Qwen2.5-Coder-0.5B-Instruct | EvalPlus Leaderboard | — | — | — | — |
-| Qwen2.5-Coder-0.5B-Instruct | **Our Harness (Untuned)** | — | — | — | — |
-| Qwen2.5-Coder-1.5B-Instruct | Qwen2.5-Coder Paper | — | — | — | — |
-| Qwen2.5-Coder-1.5B-Instruct | EvalPlus Leaderboard | — | — | — | — |
-| Qwen2.5-Coder-1.5B-Instruct | **Our Harness (Untuned)** | — | — | — | — |
+| Qwen2.5-Coder-0.5B-Instruct | Qwen2.5-Coder Paper | 61.6 | 57.3 | 52.4 | 43.7 |
+| Qwen2.5-Coder-0.5B-Instruct | EvalPlus Leaderboard | - | — | — | — | not listed on eval leaderboard
+| Qwen2.5-Coder-0.5B-Instruct | **Our Harness (Untuned)** | 59.15 [51.83, 66.46] | 54.27 [46.95, 62.20] | 51.95 [45.45, 58.44] | 46.32 [40.26, 52.81] |
+| Qwen2.5-Coder-1.5B-Instruct | Qwen2.5-Coder Paper | 70.7 | 66.5 | 69.2 | 59.4 |
+| Qwen2.5-Coder-1.5B-Instruct | EvalPlus Leaderboard | — | — | — | — | not listed on eval leaderboard
+| Qwen2.5-Coder-1.5B-Instruct | **Our Harness (Untuned)** | 64.02 [56.71, 71.34] | 59.15 [51.83, 66.46] | 66.23 [60.17, 72.29] | 57.58 [51.08, 63.64] |
 
 ## Table 2: Midway Results (0.5B Model)
 | Method | Pairing | $\lambda$ | HumanEval | HumanEval+ | MBPP | MBPP+ |
 |---|---|---:|---:|---:|---:|---:|
-| Untuned Baseline | — | — | — | — | — | — |
+| Untuned Baseline | — | — | 59.15 [51.83, 66.46] | 54.27 [46.95, 62.20] | 51.95 [45.45, 58.44] | 46.32 [40.26, 52.81] |
 | Rejection-Sampling SFT | `chosen` (dedup) | — | — | — | — | — |
 | Standard DPO | `nearest` | 1.0 | — | — | — | — |
 
