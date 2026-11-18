@@ -38,7 +38,8 @@ def parse_args(argv=None):
 
 def pick_device():
     if torch.cuda.is_available():
-        return torch.device("cuda"), torch.bfloat16
+        bf16_ok = torch.cuda.get_device_capability()[0] >= 8  
+        return torch.device("cuda"), torch.bfloat16 if bf16_ok else torch.float32
     if torch.backends.mps.is_available():
         return torch.device("mps"), torch.float32
     return torch.device("cpu"), torch.float32

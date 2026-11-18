@@ -48,6 +48,7 @@ def train(args):
     print(f"{len(dataset)} distinct passing solutions")
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     on_gpu = torch.cuda.is_available()
+    use_bf16 = on_gpu and torch.cuda.get_device_capability()[0] >= 8
     config = SFTConfig(
         output_dir=args.out,
         learning_rate=args.lr,
@@ -61,14 +62,14 @@ def train(args):
         gradient_checkpointing=args.grad_checkpointing,
         completion_only_loss=True,  
         max_length=1024,            
-        bf16=on_gpu,
+        bf16=use_bf16,
         use_cpu=not on_gpu and not torch.backends.mps.is_available(),
         seed=args.seed,
         logging_steps=args.log_every,
         logging_first_step=True,
         save_strategy="no",         
         report_to="none",
-        model_init_kwargs={"dtype": torch.bfloat16 if on_gpu else torch.float32},
+        model_init_kwargs={"dtype": torch.bfloat16 if use_bf16 else torch.float32},
     )
     lora = LoraConfig(r=args.lora_r, lora_alpha=args.lora_alpha, lora_dropout=0.0, target_modules=LORA_TARGETS, task_type="CAUSAL_LM")
     trainer = SFTTrainer(model=args.model, args=config, train_dataset=dataset, processing_class=tokenizer, peft_config=lora)
