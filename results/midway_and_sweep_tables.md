@@ -17,8 +17,8 @@ MBPP and MBPP+ exclude any problem in HF MBPP `train` (374) or `validation` (90)
 | Method | Pairing | $\lambda$ | HumanEval | HumanEval+ | MBPP | MBPP+ |
 |---|---|---:|---:|---:|---:|---:|
 | Untuned Baseline | — | — | 59.15 [51.83, 66.46] | 54.27 [46.95, 62.20] | 51.95 [45.45, 58.44] | 46.32 [40.26, 52.81] |
-| Rejection-Sampling SFT | `chosen` (dedup) | — | — | — | — | — |
-| Standard DPO | `nearest` | 1.0 | — | — | — | — |
+| Rejection-Sampling SFT | `chosen` (dedup) | — | 58.54 [50.61, 65.85] | 53.66 [45.73, 60.98] | 52.38 [45.89, 58.87] | 45.45 [38.96, 51.95] |
+| Standard DPO | `nearest` | 1.0 | 50.61 [42.68, 57.93] | 48.17 [40.24, 56.10] | 48.05 [41.56, 54.55] | 41.13 [34.63, 47.19] |
 
 ## Table 3: Post-Midway Sweep — Suffix Weight ($\lambda$)
 | Model | Pairing | $\lambda$ | HumanEval | HumanEval+ | MBPP | MBPP+ |
