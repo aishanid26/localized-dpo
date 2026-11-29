@@ -28,21 +28,17 @@ MBPP and MBPP+ exclude any problem in HF MBPP `train` (374) or `validation` (90)
 | 0.5B | nearest | 0.50 | — | — | — | — |
 | 0.5B | nearest | 0.75 | — | — | — | — |
 | 0.5B | nearest | 1.00 | — | — | — | — |
-| 1.5B | nearest | 0.00 | — | — | — | — |
-| 1.5B | nearest | 0.25 | — | — | — | — |
-| 1.5B | nearest | 0.50 | — | — | — | — |
-| 1.5B | nearest | 0.75 | — | — | — | — |
-| 1.5B | nearest | 1.00 | — | — | — | — |
-
+ 
 ## Table 4: Post-Midway Sweep — Pairs Per Problem & Pairing Ablation
 | Model | Pairing | Pairs / Problem | $\lambda$ | HumanEval | HumanEval+ | MBPP | MBPP+ |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 0.5B | nearest | 1 | — | — | — | — | — |
-| 0.5B | nearest | 2 | — | — | — | — | — |
-| 0.5B | nearest | 4 | — | — | — | — | — |
-| 0.5B | nearest | 8 | — | — | — | — | — |
-| 0.5B | nearest | all | — | — | — | — | — |
-| 0.5B | random | all | 1.0 | — | — | — | — |
-| 0.5B | random | all | best | — | — | — | — |
-| 1.5B | random | all | 1.0 | — | — | — | — |
-| 1.5B | random | all | best | — | — | — | — |
+| 0.5B | nearest | 1 | 0.0 | 52.44 | 49.39 | 52.81 | 45.45 |
+| 0.5B | nearest | 1 | 1.0 | 51.83 | 48.78 | 52.81 | 45.45 |
+| 0.5B | nearest | 2 | 0.0 | 54.27 | 51.22 | 50.22 | 43.72 |
+| 0.5B | nearest | 2 | 1.0 | 54.27 | 51.22 | 50.22 | 42.86 |
+| 0.5B | nearest | 4 | 0.0 | 53.05 | 49.39 | 51.08 | 44.59 |
+| 0.5B | nearest | 4 | 1.0 | 58.05 | 55.49 | 53.25 | 45.45 |
+| 0.5B | nearest | all | 0.0 | 47.56 | 45.73 | 47.19 | 38.96 |
+| 0.5B | nearest | all | 1.0 | 51.83 | 48.78 | 49.78 | 41.99 |
+| 0.5B | random | all | 0.0 | 53.05 | 50.61 | 53.25 | 44.59 |
+| 0.5B | random | all | 1.0 | 53.05 | 50.00 | 56.71 | 47.62 |
