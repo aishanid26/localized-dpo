@@ -33,6 +33,10 @@ MBPP and MBPP+ exclude any problem in HF MBPP `train` (374) or `validation` (90)
 | 1.5B | Rejection-Sampling SFT | `chosen` (dedup) | — | 67.68 [60.98, 75.00] | 62.80 [55.49, 70.12] | 68.40 [62.34, 74.46] | 61.90 [55.84, 67.97] |
 | 1.5B | Standard DPO | `nearest` | 1.0 | 45.12 [37.80, 53.05] | 42.07 [34.76, 50.00] | 20.35 [15.15, 25.54] | 15.58 [11.26, 20.35] |
 | 1.5B | Localized DPO | `nearest` | 0.0 | 51.83 [44.51, 59.15] | 47.56 [39.63, 54.88] | 35.50 [29.44, 41.56] | 30.30 [24.68, 36.36] |
+| 1.5B | Standard DPO (β=0.5, lr=5e-6) | `nearest` | 1.0 | 64.02 [56.71, 71.34] | 59.76 [52.44, 67.07] | 65.37 [59.31, 71.43] | 58.44 [51.95, 64.50] |
+| 1.5B | Localized DPO (β=0.5, lr=5e-6) | `nearest` | 0.0 | 67.07 [59.76, 74.39] | 62.20 [54.88, 69.51] | 68.83 [62.77, 74.46] | 60.17 [53.68, 66.23] |
+
+*Note: DPO rows without a β/lr label use β=0.1, lr=5e-5. The β=0.5, lr=5e-6 rerun at 1.5B was chosen from the 0.5B tuning grid after the first 1.5B runs collapsed; it was not tuned at 1.5B.*
 
 ## Table 4: Post-Midway Sweep — Suffix Weight ($\lambda$)
 | Model | Pairing | $\lambda$ | HumanEval | HumanEval+ | MBPP | MBPP+ |
@@ -44,6 +48,10 @@ MBPP and MBPP+ exclude any problem in HF MBPP `train` (374) or `validation` (90)
 | 0.5B | nearest | 1.00 | 50.61 [42.68, 57.93] | 48.17 [40.24, 56.10] | 48.05 [41.56, 54.55] | 41.13 [34.63, 47.19] |
 | 1.5B | nearest | 0.00 | 51.83 [44.51, 59.15] | 47.56 [39.63, 54.88] | 35.50 [29.44, 41.56] | 30.30 [24.68, 36.36] |
 | 1.5B | nearest | 1.00 | 45.12 [37.80, 53.05] | 42.07 [34.76, 50.00] | 20.35 [15.15, 25.54] | 15.58 [11.26, 20.35] |
+| 1.5B (β=0.5, lr=5e-6) | nearest | 0.00 | 67.07 [59.76, 74.39] | 62.20 [54.88, 69.51] | 68.83 [62.77, 74.46] | 60.17 [53.68, 66.23] |
+| 1.5B (β=0.5, lr=5e-6) | nearest | 1.00 | 64.02 [56.71, 71.34] | 59.76 [52.44, 67.07] | 65.37 [59.31, 71.43] | 58.44 [51.95, 64.50] |
+
+*Note: DPO rows without a β/lr label use β=0.1, lr=5e-5. The β=0.5, lr=5e-6 rerun at 1.5B was chosen from the 0.5B tuning grid after the first 1.5B runs collapsed; it was not tuned at 1.5B.*
  
 ## Table 5: Post-Midway Sweep — Pairs Per Problem & Pairing Ablation
 | Model | Pairing | Pairs / Problem | $\lambda$ | HumanEval | HumanEval+ | MBPP | MBPP+ |
@@ -68,3 +76,15 @@ MBPP and MBPP+ exclude any problem in HF MBPP `train` (374) or `validation` (90)
 | 0.3 | 5e-6 | 41.1 (37/90) | 0.593 | 0.81 | +0.53 | −0.23 |
 | 0.5 | 1e-5 | 41.1 (37/90) | 0.447 | 0.84 | +0.93 | −0.50 |
 | 0.5 | 5e-6 | 41.1 (37/90) | 0.543 | 0.84 | +0.53 | −0.21 |
+
+*Note: Scores are on the 90-problem MBPP validation split (used only for tuning)
+
+## Table 7: β / Learning-Rate Comparison (1.5B, nearest pairing, λ = 0 and 1)
+| β | lr | λ | Train loss | Train acc. | Chosen log-ratio | Rejected log-ratio |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.1 | 5e-5 | 0 | 0.118 | 0.96 | −20.66 | −74.22 |
+| 0.1 | 5e-5 | 1 | 0.094 | 0.97 | −54.37 | −117.27 |
+| 0.5 | 5e-6 | 0 | 0.284 | 0.91 | +0.80 | −2.56 |
+| 0.5 | 5e-6 | 1 | 0.282 | 0.93 | +0.43 | −6.91 |
+
+*Note: Values at the final training step (120). Every run started at loss 0.6931 (ln 2).*
